@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:lego.github.io)",
+      "WebFetch(domain:docs.pybricks.com)"
+    ]
+  }
+}

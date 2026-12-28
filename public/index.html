@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Porsche RC</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/readings.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main>
+  <div class="column">
+    <header>
+      <h1>Porsche RC</h1>
+      <div id="status" data-state="offline">connecting to server</div>
+    </header>
+
+    <div class="row info">
+      <div class="readout"><span>battery</span><b id="battery">–</b><div class="meter"><i id="batteryLevel"></i></div></div>
+      <div class="readout"><span>signal</span><b id="signal">–</b><div class="meter bars"><i id="signalLevel"></i></div></div>
+      <div class="readout"><span>delay</span><b id="delay">–</b></div>
+    </div>
+
+    <div id="watching" class="row" hidden>
+      <span>Another tab or device is driving the car.</span>
+      <button id="take">Take control</button>
+    </div>
+
+    <div id="pad"><div id="knob"></div><div id="warnings" role="status" hidden></div></div>
+
+    <div class="row">
+      <div class="readout"><span>speed</span><b id="speed">0</b></div>
+      <div class="readout"><span>steering</span><b id="steer">0</b></div>
+    </div>
+
+    <div class="row">
+      <label for="max">max speed <b id="maxValue">50</b>%</label>
+      <input id="max" type="range" min="10" max="100" step="5" value="50">
+    </div>
+
+    <div class="row">
+      <button id="brake">Brake</button>
+      <button id="lights" aria-pressed="true">Lights</button>
+    </div>
+
+    <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to drive, <kbd>Space</kbd> brake, <kbd>L</kbd> lights. Or drag the pad.</p>
+  </div>
+
+  <aside class="column info">
+    <section class="motion">
+      <h2>Motion</h2>
+      <div class="row">
+        <div class="readout">
+          <span>tilt</span>
+          <div class="dial" id="tiltDial"><div id="horizon"></div></div>
+          <b id="pitch">–</b><b id="roll">–</b>
+        </div>
+        <div class="readout">
+          <span>G-force</span>
+          <div class="dial" id="gDial"><div id="gDot"></div></div>
+          <b id="g">–</b><b id="peakG">–</b>
+        </div>
+      </div>
+      <div class="readout" id="crashBox"><span>crashes</span><b id="crashes">–</b></div>
+      <button id="level" title="Use the car's position right now as level, and restart the G-force peak and crash count">Set level</button>
+    </section>
+
+    <section>
+      <h2>Battery details</h2>
+      <div class="row">
+        <div class="readout"><span>voltage</span><b id="voltage">–</b></div>
+        <div class="readout"><span>temperature</span><b id="temperature">–</b></div>
+      </div>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

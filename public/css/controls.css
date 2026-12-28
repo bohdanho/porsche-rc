@@ -1,0 +1,30 @@
+/* Everything used for driving. */
+
+#pad {
+  position: relative; aspect-ratio: 1; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none;
+}
+#pad::before, #pad::after { content: ""; position: absolute; background: var(--line); }
+#pad::before { left: 50%; top: 8%; bottom: 8%; width: 1px; }
+#pad::after { top: 50%; left: 8%; right: 8%; height: 1px; }
+#knob {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px;
+  border-radius: 50%; background: var(--accent); z-index: 1; pointer-events: none;
+  transition: transform 60ms linear;
+}
+
+/* Laid over the pad: pushing it down mid-drag would change the steering. */
+#warnings {
+  position: absolute; inset: 10px 10px auto; z-index: 2; pointer-events: none; text-align: center;
+  background: var(--bad); color: #fff; font-size: 13px; border-radius: 8px; padding: 6px 10px;
+}
+
+input[type=range] { flex: 1; accent-color: var(--accent); }
+#brake { flex: 1; }
+#brake:active, #brake.held { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+/* Shown while someone else drives; the controls below it are dimmed. */
+#watching { background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; }
+#watching span { flex: 1; font-size: 13px; }
+#watching[hidden] { display: none; }
+#watching:not([hidden]) ~ :not(.info) { opacity: .4; pointer-events: none; }
